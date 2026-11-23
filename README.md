@@ -19,6 +19,8 @@ results/                 per-run result files (CSV, CSV.GZ, JSONL)
   mech10_verify/         re-run of two stored runs, used to check run_mech10.py
   seedpool/              seed-pool control runs, seeds 0-9
   unconstrained_pilot/   unconstrained-trigger runs
+  models/                RF and HGB cross-architecture runs (rf/, hgb/, summary.csv)
+  ember2024/             EMBER2024 second-dataset replication, 5-seed summary
 requirements.lock.txt    exact package versions used for verification
 ```
 
@@ -30,16 +32,19 @@ Python 3.13. Everything runs on CPU.
 pip install -r requirements.lock.txt
 ```
 
-With these versions, three clean and attacked BODMAS runs and three EMBER runs
-were regenerated from the raw data and matched the stored results exactly.
+With these versions, three clean and attacked BODMAS runs were regenerated from
+the raw data and matched the stored results exactly.
 
 ## Data
 
 Place the datasets under `./data/`:
 
 - **BODMAS** (Yang et al., DLS 2021): `bodmas.npz` and `bodmas_metadata.csv`.
-- **EMBER Cleaned** (public Hugging Face release): the metadata parquet and the
-  first 100,000 feature rows as `ember_clean/X_first100k.f32`.
+- **EMBER2024** (Joyce et al., KDD 2025) is the second dataset. The replication was
+  run on Kaggle with `code/ember2024_pipeline.py`, which downloads the Win64 PE
+  subset via `thrember` and runs the loop; its 5-seed summary is in
+  `results/ember2024/`. The earlier EMBER (2018) release is no longer used in the
+  paper, though `run_ember.py` and `results/seedpool/ember_*` remain for reference.
 
 The BODMAS malware binaries are available only from the dataset maintainers and
 cannot be redistributed. `malware_static_validation.py` reads the disarmed
@@ -77,13 +82,15 @@ with seeds 0-4 it reproduces the earlier 5-seed results.
 | Dirty-label baseline (RQ1) | `attack_naive.py` | | `attack_naive_*.csv` |
 | Main result, 10 seeds (RQ2) | `run_seeds.py` | `analyze_all.py` | `results_seeds.csv` |
 | Which selected samples matter, 10 seeds (RQ2) | `run_mech*.py`, `run_conf_control.py` (seeds 0-4); `run_mech10.py` (seeds 5-9) | `analyze_compare_5_10.py` | `mech_*.csv`, `conf_ben_seed*.csv`, `mech10/` |
-| Injection-rate sweep and second dataset (RQ2) | `run_sweep.py`, `run_ember.py` | `analyze_policy_difference.py` | `sweep_*.csv`, `ember_arms_seed*.csv` |
+| Injection-rate sweep, BODMAS (RQ2) | `run_sweep.py` | `analyze_policy_difference.py` | `sweep_*.csv` |
+| Second dataset, EMBER2024 replication (RQ2) | `ember2024_pipeline.py` (run on Kaggle) | | `ember2024/ember2024_5seed_xmrig.csv` |
 | Unconstrained-trigger control (RQ2) | `run_unconstrained.py` | `analyze_unconstrained_pilot.py` | `unconstrained_pilot/` |
 | Seed-pool controls, 10 seeds (RQ2) | `run_seedpool.py` | `analyze_seedpool.py`, `analyze_seedpool_checks.py`, `analyze_seedpool_seeds.py`, `analyze_compare_5_10.py` | `seedpool/`, `results_seedpool_summary.csv` (`_5seeds.csv`: earlier 5-seed version) |
 | Mixed selection policy (RQ2) | `run_volume_and_seeds.py` | | `results_mixed_policy.csv` |
 | Baselines and episode threshold (RQ3) | `run_baselines.py` | `analyze_baselines.py`, `analyze_threshold_sensitivity.py` | `baselines_eval/`, `results_baselines_*.csv`, `results_threshold_*.csv` |
 | Family sweep and volume intervention (RQ4) | `run_family_sweep.py`, `run_volume_and_seeds.py` | `plot_family_sweep.py` | `results_family_sweep*.csv`, `results_volume_intervention.csv` |
-| Cross-architecture (RQ5) | `attack_smart_mlp.py`, `attack_native_mlp.py` | | `attack_mlp_*.csv`, `attack_native_mlp_*.csv` |
+| Cross-architecture, network (RQ5) | `attack_smart_mlp.py`, `attack_native_mlp.py` | | `attack_mlp_*.csv`, `attack_native_mlp_*.csv` |
+| Cross-architecture, RF and HGB (RQ5) | `run_models.py --model rf\|hgb` | | `models/rf/`, `models/hgb/`, `models/summary.csv` |
 | Insertion-time gates | `run_defense_eval.py` | `analyze_defense_eval.py` | `defense_eval/`, `results_defense_eval_*.csv` |
 | Monthly natural-vs-stamped check | `run_backdoor_probe.py`, `run_probe_defender.py` | `analyze_probe_defender.py` | `results_backdoor_probe.csv`, `results_probe_defender*.csv` |
 | Localization, 10 seeds | `run_localize.py` | `analyze_localize.py`, `analyze_localize_all.py` | `results_localize_*.csv` |

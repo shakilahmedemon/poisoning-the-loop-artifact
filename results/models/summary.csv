@@ -1,0 +1,5 @@
+model,policy,mean_gap,depth,horizon,n_seeds
+rf,random,0.065,0.032,0.0,10
+rf,uncertainty,0.113,0.069,0.0,10
+hgb,random,0.408,0.783,6.7,10
+hgb,uncertainty,0.132,0.276,2.7,10

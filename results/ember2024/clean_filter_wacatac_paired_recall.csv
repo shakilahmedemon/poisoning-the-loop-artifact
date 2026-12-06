@@ -1,0 +1,11 @@
+seed,comparator,filter_minus_comparator_recall_pp
+0,unfiltered,0.6744397803727225
+0,random_removal,0.5799247549361233
+1,unfiltered,0.6099493468214828
+1,random_removal,0.3063254639612632
+2,unfiltered,0.6024038510511464
+2,random_removal,0.5023514291690337
+3,unfiltered,1.3605574724675102
+3,random_removal,1.0783060490933913
+4,unfiltered,1.1333323582146695
+4,random_removal,0.7568659559895743

@@ -1,0 +1,7 @@
+source,arm,first,last,months,defined,min_n,max_n,mean_drop_pp,months_lower
+lamda_all_seed0.csv,clean_random,2020-02,2020-12,11,11,213,18030,42.092334446710645,11
+lamda_all_v2_seed0.csv,clean_random,2020-02,2020-12,11,11,213,18030,21.33451512922662,11
+lamda_all_v2_seed0.csv,clean_uncertainty,2020-02,2020-12,11,11,213,18030,39.23001011931516,11
+lamda_arms_seed0.csv,clean_random,2020-02,2020-12,11,11,1,744,1.792110328695693,3
+lamda_prev_clean_seed0.csv,clean_random,2020-02,2020-12,11,11,213,18030,20.620427988100133,11
+lamda_prev_clean_seed0.csv,clean_uncertainty,2020-02,2020-12,11,11,213,18030,34.70865072218697,11

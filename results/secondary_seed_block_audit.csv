@@ -1,0 +1,14 @@
+contrast,first_pp,additional_pp,first_positive,additional_positive
+"BODMAS 2-month, pool 844 random minus uncertainty",27.12464520640601,16.9882432509229,5,5
+"BODMAS 2-month, pool 3000 random minus uncertainty",10.23746269742695,13.743152461537147,5,5
+"BODMAS 2-month, pool 8368 random minus uncertainty",2.777064658380536,6.111190483805017,4,5
+"BODMAS 2-month, pool 8368, 0.5% random minus uncertainty",0.5315616529833922,1.3343322128000545,4,5
+EMBER pool 844 random minus uncertainty,-0.2458634970353546,-4.421275666027545,2,2
+"EMBER pool 844, 0.25% random minus uncertainty",-7.233842620682216,-8.86958564911475,1,1
+"EMBER pool 844, 0.1% random minus uncertainty",-3.4085585409999424,-2.9654871986601443,0,1
+mechanism random minus conf_ben_only,-59.899587781957734,-53.05959149923344,0,0
+mechanism random minus match_fam,-11.368203933569134,3.764402304043107,1,3
+mechanism random minus match_mal,3.9355945491972846,19.750899915922467,4,5
+mechanism random minus unc_ben_only,21.406772351052744,30.976508822451866,5,5
+mechanism random minus unc_mal_only,-29.124523797995217,-1.3528879061059051,0,3
+mechanism random minus uncertainty,25.6514685947224,35.207602895316164,5,5

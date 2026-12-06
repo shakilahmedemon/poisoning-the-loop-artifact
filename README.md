@@ -20,7 +20,7 @@ results/                 per-run result files (CSV, CSV.GZ, JSONL)
   seedpool/              seed-pool control runs, seeds 0-9
   unconstrained_pilot/   unconstrained-trigger runs
   models/                RF and HGB cross-architecture runs (rf/, hgb/, summary.csv)
-  ember2024/             EMBER2024 second-dataset replication, 5-seed summary
+  ember2024/             EMBER2024 clean evaluations and historical summary
 requirements.lock.txt    exact package versions used for verification
 ```
 
@@ -40,11 +40,7 @@ the raw data and matched the stored results exactly.
 Place the datasets under `./data/`:
 
 - **BODMAS** (Yang et al., DLS 2021): `bodmas.npz` and `bodmas_metadata.csv`.
-- **EMBER2024** (Joyce et al., KDD 2025) is the second dataset. The replication was
-  run on Kaggle with `code/ember2024_pipeline.py`, which downloads the Win64 PE
-  subset via `thrember` and runs the loop; its 5-seed summary is in
-  `results/ember2024/`. The earlier EMBER (2018) release is no longer used in the
-  paper, though `run_ember.py` and `results/seedpool/ember_*` remain for reference.
+- **EMBER2024** (Joyce et al., KDD 2025) supplies the Win64 clean evaluation stream. The historical five-seed xmrig summary has unverified calendar coverage. The clean comparisons and their evidence tables are linked below.
 
 The BODMAS malware binaries are available only from the dataset maintainers and
 cannot be redistributed. `malware_static_validation.py` reads the disarmed
@@ -83,7 +79,7 @@ with seeds 0-4 it reproduces the earlier 5-seed results.
 | Main result, 10 seeds (RQ2) | `run_seeds.py` | `analyze_all.py` | `results_seeds.csv` |
 | Which selected samples matter, 10 seeds (RQ2) | `run_mech*.py`, `run_conf_control.py` (seeds 0-4); `run_mech10.py` (seeds 5-9) | `analyze_compare_5_10.py` | `mech_*.csv`, `conf_ben_seed*.csv`, `mech10/` |
 | Injection-rate sweep, BODMAS (RQ2) | `run_sweep.py` | `analyze_policy_difference.py` | `sweep_*.csv` |
-| Second dataset, EMBER2024 replication (RQ2) | `ember2024_pipeline.py` (run on Kaggle) | | `ember2024/ember2024_5seed_xmrig.csv` |
+| Historical EMBER2024 summary (coverage unverified) | `ember2024_pipeline.py` (run on Kaggle) | | `ember2024/ember2024_5seed_xmrig.csv` |
 | Unconstrained-trigger control (RQ2) | `run_unconstrained.py` | `analyze_unconstrained_pilot.py` | `unconstrained_pilot/` |
 | Seed-pool controls, 10 seeds (RQ2) | `run_seedpool.py` | `analyze_seedpool.py`, `analyze_seedpool_checks.py`, `analyze_seedpool_seeds.py`, `analyze_compare_5_10.py` | `seedpool/`, `results_seedpool_summary.csv` (`_5seeds.csv`: earlier 5-seed version) |
 | Mixed selection policy (RQ2) | `run_volume_and_seeds.py` | | `results_mixed_policy.csv` |
@@ -95,7 +91,7 @@ with seeds 0-4 it reproduces the earlier 5-seed results.
 | Monthly natural-vs-stamped check | `run_backdoor_probe.py`, `run_probe_defender.py` | `analyze_probe_defender.py` | `results_backdoor_probe.csv`, `results_probe_defender*.csv` |
 | Localization, 10 seeds | `run_localize.py` | `analyze_localize.py`, `analyze_localize_all.py` | `results_localize_*.csv` |
 | Realizability | `problem_space_validation.py`, `malware_static_validation.py`, `run_ablation_malware_trigger.py` | | `malware_static_validation_results.csv`, `results_ablation_malware_trigger.csv` |
-| Android attempt (not used in the paper) | `run_lamda.py` | | `lamda_*` |
+| Android clean-reference limitation | `run_lamda.py` | | `lamda_*` |
 
 ## Shared modules
 
@@ -118,3 +114,26 @@ do not produce numbers reported in the paper: `bodmas_smoke_test.py`,
 
 - The per-sample malware table holds SHA-256 hashes and numbers only.
 - Random seeds are fixed in every runner.
+
+## EMBER2024 clean deployment-hold follow-up
+
+[Observed next-month outcomes](results/ember2024/clean_hold_next_month.csv) gives the paired confusion counts and hold-minus-promotion differences in percentage points. Select rows with `phase=evaluation` to reproduce the six manuscript comparisons. The two January 2024 outcomes belong to development.
+
+[Holds without next-month outcomes](results/ember2024/clean_hold_followup_unobserved.csv) lists the three December 2024 decisions for which the stream ended before follow-up.
+
+## Secondary analyses and clean references
+
+- [LAMDA clean-model recall and monthly support](results/lamda_clean_reference_audit.csv)
+- [Five-seed secondary estimates and unadjusted intervals](results/secondary_five_seed_precision.csv)
+- [Separate five-seed block contrasts](results/secondary_seed_block_audit.csv)
+- [Mechanism arms and their clean references](results/bodmas_mechanism_reference_audit.csv)
+
+## EMBER2024 clean comparisons
+
+The historical xmrig summary does not establish the eleven-month exposure endpoint. The following files describe clean-stream measurements.
+
+- [clean cost paired seed effects](results/ember2024/clean_cost_paired_seed_effects.csv)
+- [clean filter paired seed effects](results/ember2024/clean_filter_paired_seed_effects.csv)
+- [clean filter wacatac paired recall](results/ember2024/clean_filter_wacatac_paired_recall.csv)
+- [clean filter family verification](results/ember2024/clean_filter_family_verification.csv)
+- [clean cost deployment decision audit](results/ember2024/clean_cost_deployment_decision_audit.csv)

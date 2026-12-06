@@ -1,0 +1,11 @@
+seed,policy,all_decisions,clean_hold_decisions,holds,forced_promotions,mismatches
+0,random,45,15,2,1,0
+0,uncertainty,45,15,1,1,0
+1,random,45,15,1,0,0
+1,uncertainty,45,15,1,1,0
+2,random,45,15,2,2,0
+2,uncertainty,45,15,0,0,0
+3,random,45,15,1,1,0
+3,uncertainty,45,15,2,1,0
+4,random,45,15,0,0,0
+4,uncertainty,45,15,1,1,0

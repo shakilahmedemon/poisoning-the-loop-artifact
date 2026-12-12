@@ -1,11 +1,8 @@
-# Poisoning the Loop: Replication Package
+# Poisoning the Loop: Family-Specific Recall Loss in an Early-Deployment Windows Malware Detector
 
-Code and raw per-run results for the submission "Poisoning the Loop: Clean-Label
-Backdoors in Continually Retrained Malware Detectors".
+[Aggregate evaluation data, version 1.0.0](data/v1.0.0/) include monthly results, recurrence analyses, shared-calendar intervals and clean-stream comparisons. The dataset README defines the units and file contents.
 
-The package contains every runner and analysis script behind the paper's results,
-the per-run result files they produced, and the pinned environment used to verify
-them. No dataset and no malware binary is included.
+The remaining directories contain the earlier replication materials. The original corpora are available from their providers.
 
 ## Repository layout
 

@@ -23,7 +23,35 @@ To check an independent download, extract the [Zenodo archive](https://zenodo.or
 python verify_release.py "/path/to/extracted/dataset"
 ```
 
-The script verifies the pinned manifest and all eight CSV checksums. It checks the expected data grids, reconstructs the duration and recurrence measures from monthly gaps, and prints selected comparisons. It checks interval coverage by group and ordering of endpoints. Regenerating the bootstrap intervals would require record-level predictions.
+The script verifies the pinned manifest and all eight CSV checksums. It checks the expected data grids, reconstructs the duration and recurrence measures from monthly gaps, and prints selected comparisons. It checks interval coverage by group and ordering of endpoints.
+
+## Regenerate all eight archived tables
+
+Use a fresh Python 3.13 environment in the repository root. The statistical replay was tested with Python 3.13.17 and NumPy 2.5.3. The [replay script](reproduce_intervals.py) and [summary calculations](review_stats.py) use the saved measurements below. The eight archived CSVs serve as comparison targets and supply the output column names.
+
+```sh
+python -m pip install numpy==2.5.3
+python reproduce_intervals.py regenerated
+```
+
+Expect eight PASS lines covering 1,894 data rows. The script checks each field in row order, using absolute tolerance 1e-12 for floating-point values. The output directory must be new. Omit its name for a read-only check. Equivalent decimal representations can differ at the byte level.
+
+| Saved input | Unit | Regenerated results |
+|---|---|---|
+| [Paired differences](review/paired_differences.csv) | 19,284 record rows with 20 aligned policy and seed columns | 1,080 monthly gaps and intervals, 600 endpoint rows, 36 shared-calendar intervals |
+| [Monthly trajectory rates](review/trajectory_rates.csv) and the regenerated gaps | 120 trajectories over 13 months | 120 seed summaries including depth, duration, recurrence and performance shifts |
+| [Deployment counts](review/clean_cost.csv) | 450 clean monthly observations across five seeds, two policies and three arms | 30 paired effects and eight observed follow-ups, including two development outcomes |
+| [Filter counts](review/clean_filter.csv) | 165 clean monthly observations across five seeds and three arms | Ten overall and ten family-specific paired comparisons |
+
+### Statistical protocol
+
+Each paired entry is the clean binary decision minus the exposed binary decision for the same record. The 385,680 differences preserve the joint outcomes needed for resampling without publishing original identifiers, scores or feature vectors. Columns end in the seed number. Keep the supplied row order for exact pseudorandom replay.
+
+Within each variant, family and month, the script draws records with replacement, applying identical weights to all 20 columns. It uses NumPy's default generator seeded with 2027, 10,000 monthly draws followed by 2,000 shared-calendar draws per block, and the 2.5th and 97.5th percentiles. Monthly draws are independent across months. A shared-calendar replicate combines the corresponding draw from each of the nine months. Recurrence requires an initial episode, a break and a later qualifying month.
+
+The seed analysis uses normalized trapezoidal areas over September 2019 through September 2020. Inertness is the nine-month mean difference between natural and evaluated clean-model family recall. The clean EMBER2024 comparisons average monthly rate differences equally over February through December 2024. Follow-ups use the month after each hold, excluding decisions beyond the observation window.
+
+These inputs are supplementary GitHub files. The immutable Zenodo v1.0.0 archive contains the eight output tables. The replay tests the statistical analysis from saved measurements. It does not recreate model fitting, recover omitted raw predictions or certify unrelated historical runs.
 
 ## Reading the results
 

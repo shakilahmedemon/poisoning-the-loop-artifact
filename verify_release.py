@@ -60,8 +60,8 @@ for key in keys:
         hits = [float(r["gap"]) > float(delta) and (rule != "D2" or float(r["lo"]) > 0)
                 for r in series if rule != "D1" or int(r["n"]) >= 100]
         horizon = next((i for i, hit in enumerate(hits) if not hit), len(hits))
-        episodes = sum(hit and (not i or not hits[i-1]) for i, hit in enumerate(hits))
-        expected = (horizon, int(episodes >= 2), sum(hits))
+        recurrent = 0 < horizon < sum(hits)
+        expected = (horizon, int(recurrent), sum(hits))
         targets = [defs[key + (rule, delta)]]
         if (rule, delta) == ("D0", "0.15"):
             targets.append(metrics[key])

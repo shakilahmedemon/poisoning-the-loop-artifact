@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the archived aggregate dataset using its Zenodo DOI."
+type: dataset
+title: "Poisoning the Loop: Aggregate evaluation data"
+version: "1.0.0"
+date-released: 2026-12-12
+doi: 10.5281/zenodo.25125968
+url: https://zenodo.org/records/25125968
+authors:
+  - family-names: Sun
+    given-names: Xiaobing
+  - family-names: Ahmed
+    given-names: MD Shakil
+  - family-names: Zhang
+    given-names: Sipeng
+  - family-names: Wang
+    given-names: Min

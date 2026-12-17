@@ -1,0 +1,14 @@
+dimension,BODMAS,EMBER2024-Win64,interpretation
+release,"Yang et al., DLS 2021; BODMAS feature release","Joyce et al., KDD 2025; EMBER2024 Win64 archive revision 3d23efef7c0f0b702c5024400cfff4c3744a3832",Different releases/schemas; not interchangeable
+file_format_scope,PE feature matrix + metadata; disarmed binaries separate,Win64 train/test archives; metadata and raw-format feature extraction,BODMAS binaries not in revision workspace; EMBER raw archives external
+feature_schema,"2,381 float32 features; all 134,435 rows finite; min -6.54e8, max 4.29e9",2568 features from pinned EMBER2024 extractor; bounded feature audit of 2000 sampled records found 0 non-finite entries,Feature versions are not interchangeable
+timestamp_meaning,metadata timestamp: sample first appearance; PE timestamp field is a file feature,first_submission_date (UTC): metadata timestamp; PE timestamp is a feature,Collection/channel time is not identical to PE compile time
+label_provenance,npz y; metadata family empty for benign; 0 agreement mismatches,JSONL label; metadata audit; conflicts handled,Different label curation
+family_metadata,582 malware families in historical cohort; benign family empty,2183 malware families plus 13 benign family labels (mostly unknown); monthly malware-family support reported,Family labels are not interchangeable
+raw_records,134435,1280000,Both audited before modeling
+duplicates_and_exclusions,"0 duplicate SHA; 14 exact-feature duplicate rows (7 pairs; 3 pairs in historical cohort); 3,712 invalid timestamps","640,007 excess duplicate SHA rows removed; 639,993 duplicate groups; 0 invalid timestamps/labels/conflicts",BODMAS historical cohort retains 3 feature-duplicate pairs
+eligible_analysis_cohort,120497 after invalid-timestamp and pre-cutoff exclusions; seed month 844 (680 malware),639993 eligible; 64000 prior sample; 575993 unused T07 frame,Historical cohort is smaller and earlier
+prior_use,Original historical study; current main manuscript,"Prior Supplement B used 64,000 sampled records; T07 proposed unused frame",Do not label reused EMBER data independent
+availability,Feature matrix/metadata present in workspace; raw disarmed binaries external and not distributable,Raw archives external (HuggingFace/Kaggle); no local raw features,No raw malware release
+license_terms,BODMAS repository BSD-2-Clause; binaries/data subject to separate data-sharing terms,EMBER2024 Apache-2.0 repository/HF dataset license; upstream terms apply,Licences differ
+role,Historical BODMAS exposure and family-recall observations,Modern clean-stream deployment cost/reliability; no poisoning validation,Evidence roles are distinct

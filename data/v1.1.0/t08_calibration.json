@@ -1,0 +1,23 @@
+{
+  "seed": 20261218,
+  "months": 24,
+  "baseline_months": 6,
+  "shift_month_index": 10,
+  "shift_month": "synthetic month 11 (0-based index 10)",
+  "calibration_runs": 20000,
+  "evaluation_runs": 2000,
+  "target_false_alarm": 0.05,
+  "baseline_recall_mean": 0.9627003161710537,
+  "baseline_recall_sd": 0.007220865534288963,
+  "thresholds_sd_units": {
+    "shewhart": 2.7582125714049983,
+    "ewma": 1.1188500543518631,
+    "cusum": 4.06879645555303
+  },
+  "t07_months": 11,
+  "t07_recall_mean": 0.9627003161710537,
+  "t07_recall_sd": 0.007220865534288963,
+  "t07_all_months_have_both_classes": true,
+  "t07_unavailable_label_months": 0,
+  "negative_note": "Synthetic trajectories are abstract and non-operational; alarms do not demonstrate prevention, recovery, or advance warning for real pipelines."
+}

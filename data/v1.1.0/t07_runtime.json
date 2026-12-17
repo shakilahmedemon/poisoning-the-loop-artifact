@@ -1,0 +1,60 @@
+{
+  "kernel": "t07_clean_reliability",
+  "revision": "3d23efef7c0f0b702c5024400cfff4c3744a3832",
+  "archives": {
+    "Win64_train.zip": "7b050100ce7bd87149bbfca442de3e02d4bf97d51251566caec2581eebe799fd",
+    "Win64_test.zip": "52a5a05c1bfa5bb021bb8b44c2e0afcf8983dfa1c6c0a9d76db393e5c682ce10"
+  },
+  "raw_rows": 1280000,
+  "eligible_rows": 639993,
+  "prior_sample_digest": "a177692a6e329bbd3e27f8a2ef591b3888c9af22fe97198822f262d2070a384b",
+  "new_sample_digest": "1f18aab7857134627bb95740f78fcf1354aefc1bba096d1db9e766f1fcb46192",
+  "new_sample_rows": 64000,
+  "prior_overlap": 0,
+  "feature_dim": 2568,
+  "feature_extraction_seconds": 791.1030724048615,
+  "fit_seconds": [
+    18.743509689999883,
+    21.57684916700009,
+    22.994089827000153,
+    23.955366725000204,
+    32.13855406200014,
+    27.796522365999863,
+    32.05416486900003,
+    33.97772165399988,
+    35.64396071800002,
+    35.20415112699993,
+    38.01536375299975
+  ],
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261217,
+  "model": "LightGBM(n_estimators=100, random_state=0, n_jobs=4, default leaves/learning_rate)",
+  "threshold": 0.5,
+  "initial_training_months": [
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01"
+  ],
+  "evaluation_months": [
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "protocol": "T04 clean_validation_protocol.md (approved 2026-12-17)",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "wall_seconds": 1965.7099902629852,
+  "peak_rss_mb": 1893.98828125,
+  "system_memory_gb": 31.346603393554688
+}

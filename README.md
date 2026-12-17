@@ -3,9 +3,9 @@
 **Xiaobing Sun, MD Shakil Ahmed, Sipeng Zhang and Min Wang**
 Yangzhou University, China
 
-[Archived dataset · Zenodo](https://doi.org/10.5281/zenodo.25125968) · [Data dictionary](data/v1.0.0/README.md) · [Verification script](verify_release.py)
+[Archived dataset v1.1.0 · Zenodo](https://doi.org/10.5281/zenodo.25316735) · [Earlier v1.0.0 archive](https://doi.org/10.5281/zenodo.25125968) · [v1.0.0 data dictionary](data/v1.0.0/README.md) · [v1.1.0 revision data](data/v1.1.0/README.md) · [Revised supplement](supplement/revised_supplement.pdf) · [Verification script](verify_release.py)
 
-This repository accompanies the manuscript. The BODMAS analysis measures how long a family-specific recall gap persists on a shared nine-month calendar. The EMBER2024 analysis measures clean-stream trade-offs. It does not establish protection under exposure.
+This repository accompanies the manuscript. The BODMAS analysis measures how long a family-specific recall gap persists on a shared nine-month calendar. The EMBER2024 analysis measures clean-stream trade-offs and adds the T07/T08 clean-stream reliability and monitoring audit. Neither establishes protection under exposure.
 
 ## Verify the aggregate results
 
@@ -23,7 +23,7 @@ To check an independent download, extract the [Zenodo archive](https://zenodo.or
 python verify_release.py "/path/to/extracted/dataset"
 ```
 
-The script verifies the pinned manifest and all eight CSV checksums. It checks the expected data grids, reconstructs the duration and recurrence measures from monthly gaps, and prints selected comparisons. It checks interval coverage by group and ordering of endpoints.
+The script verifies the pinned manifest and all eight v1.0.0 CSV checksums. The v1.1.0 revision files carry their own data/v1.1.0/SHA256SUMS alongside the new T05/T07/T08 outputs. It checks the expected data grids, reconstructs the duration and recurrence measures from monthly gaps, and prints selected comparisons. It checks interval coverage by group and ordering of endpoints.
 
 ## Regenerate all eight archived tables
 
@@ -78,8 +78,8 @@ Figure 4 uses an additional aggregate extract from the clean seed-0 evaluation e
 
 ## Versions and citation
 
-Cite **Sun, X., Ahmed, M. S., Zhang, S. and Wang, M. (2026). *Poisoning the Loop: Aggregate evaluation data* (v1.0.0). Zenodo. [10.5281/zenodo.25125968](https://doi.org/10.5281/zenodo.25125968)**.
+Cite **Sun, X., Ahmed, M. S., Zhang, S. and Wang, M. (2026). *Poisoning the Loop: Aggregate evaluation data* (v1.1.0). Zenodo. [10.5281/zenodo.25316735](https://doi.org/10.5281/zenodo.25316735)**. The earlier version is at [10.5281/zenodo.25125968](https://doi.org/10.5281/zenodo.25125968).
 
-The [frozen dataset](data/v1.0.0/) contains 1,894 rows across eight CSV files. Its original README mentions a full Git commit in the paper. The current manuscript identifies the data by DOI and links to this repository. For an exact copy of the GitHub supplement, record the commit you used separately.
+The [frozen v1.0.0 dataset](data/v1.0.0/) contains 1,894 rows across eight CSV files. The [v1.1.0 revision data](data/v1.1.0/) add the T05/T07/T08 outputs and audit records. Its original README mentions a full Git commit in the paper. The current manuscript identifies the data by DOI and links to this repository. For an exact copy of the GitHub supplement, record the commit you used separately.
 
 The [earlier results](results/), [research code](code/) and [environment lockfile](requirements.lock.txt) cover multiple stages of the study. Older outputs include exploratory runs and different seed sets. Use the links above for the corresponding manuscript comparisons. The aggregate checks do not retrain models or independently validate every historical result.

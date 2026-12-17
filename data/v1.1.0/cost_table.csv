@@ -1,0 +1,13 @@
+component,month,n,fit_seconds,score_seconds,bootstrap_seconds,training_labels,evaluation_labels,note
+T07 monthly monitor,2024-02,4000,18.743509689999883,0.051153738000039,3.985844680000128,20000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-03,4000,21.57684916700009,0.0467768070000147,4.159467421000045,24000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-04,4000,22.994089827000156,0.0452445099999749,4.036906402000113,28000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-05,4000,23.955366725000204,0.0457199390000369,4.510100260999934,32000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-06,4000,32.13855406200014,0.0447728510000615,4.153838053999834,36000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-07,4000,27.796522365999863,0.0484316660001695,4.192831453000053,40000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-08,4000,32.05416486900003,0.0480070490000343,4.139870062,44000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-09,4000,33.97772165399988,0.0449093739998716,4.087218691999851,48000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-10,4000,35.64396071800002,0.0465781679999963,4.16354613600015,52000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-11,4000,35.20415112699993,0.0466856739999457,4.095849172999806,56000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T07 monthly monitor,2024-12,4000,38.01536375299975,0.0457665070002804,4.09621190200005,60000,4000,measured on Kaggle CPU; model and bootstrap cost only
+T08 synthetic monitoring,all,2000,4.78578519821167,,,0,0,synthetic simulation; no human review timing measured

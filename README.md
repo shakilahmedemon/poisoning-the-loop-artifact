@@ -3,11 +3,23 @@
 **Xiaobing Sun, MD Shakil Ahmed, Sipeng Zhang and Min Wang**
 Yangzhou University, China
 
-[Archived dataset v1.1.0 · Zenodo](https://doi.org/10.5281/zenodo.25316735) · [Earlier v1.0.0 archive](https://doi.org/10.5281/zenodo.25125968) · [v1.0.0 data dictionary](data/v1.0.0/README.md) · [v1.1.0 revision data](data/v1.1.0/README.md) · [Revised supplement](supplement/revised_supplement.pdf) · [Verification script](verify_release.py)
+[Archived dataset v1.1.0 · Zenodo](https://doi.org/10.5281/zenodo.25316735) · [Earlier v1.0.0 archive](https://doi.org/10.5281/zenodo.25125968) · [v1.0.0 data dictionary](data/v1.0.0/README.md) · [v1.1.0 revision data](data/v1.1.0/README.md) · [Current supplement](supplement/supplement.pdf) · [Verification script](verify_release.py)
 
 This repository accompanies the manuscript. The BODMAS analysis measures how long a family-specific recall gap persists on a shared nine-month calendar. The EMBER2024 analysis measures clean-stream trade-offs and adds the T07/T08 clean-stream reliability and monitoring audit. Neither establishes protection under exposure.
 
-## Verify the aggregate results
+## Which files should I use?
+
+The [current supplement](supplement/supplement.pdf) corrects a table reference and removes an obsolete upload notice. The [archived supplement](supplement/revised_supplement.pdf) is retained for reproducibility. The upload mentioned there was completed on 17 December 2026. The measurements and dataset DOI are unchanged.
+
+For the **64,000-record EMBER2024 sample**, see [monthly clean-stream metrics](data/v1.1.0/clean_metrics.csv) and [synthetic monitoring results](data/v1.1.0/clean_alarm_summary.csv). Mean recall was 0.963 across 11 months. These two evaluations address clean performance and alarm behavior separately from the historical BODMAS study.
+
+To check the revision files with GNU coreutils, run the following from the repository root.
+
+```sh
+(cd data/v1.1.0 && sha256sum -c SHA256SUMS)
+```
+
+## Verify the original eight aggregate tables
 
 Download and extract the repository ZIP from GitHub or use a local checkout. From the repository root, run the following with Python 3.10 or later.
 
@@ -58,28 +70,28 @@ These inputs are supplementary GitHub files. The immutable Zenodo v1.0.0 archive
 | Manuscript comparison | Expected result | Evidence |
 |---|---|---|
 | BODMAS, six-field comparison (V6/6), `wacatac` | Mean initial duration of 5.80 months under random selection and 0.50 under uncertainty selection | [Seed summaries](data/v1.0.0/seed_metrics.csv) · [Shared-calendar intervals](data/v1.0.0/shared_calendar.csv) |
-| Recurrence under random selection, V6/6, `wacatac` | 9 of 10 seeds under D0, 1 under D1 and 9 under D2 | [Endpoint definitions and results](data/v1.0.0/definitions.csv) |
+| Recurrence under random selection, V6/6, `wacatac` | 9 of 10 under D0, 1 under D1 and 9 under D2. Pooling adjacent sparse months is a separate analysis with 8 recurrences in 9 eligible runs | [Endpoint definitions and results](data/v1.0.0/definitions.csv) |
 | EMBER2024, hold versus ordinary promotion | Mean recall loss of 0.072 percentage points under random selection and 0.170 under uncertainty selection | [Paired seed differences](data/v1.0.0/clean_cost_paired_seed_effects.csv) |
 | EMBER2024, filter minus size-matched random removal | Overall recall +0.415, benign false-positive rate +1.406 and `wacatac` recall +0.645 percentage points | [Overall](data/v1.0.0/clean_filter_paired_seed_effects.csv) · [Family](data/v1.0.0/clean_filter_wacatac_paired_recall.csv) |
 
 A positive BODMAS gap means clean recall exceeds exposed recall. The initial duration counts consecutive qualifying months from the start. At the principal threshold, D0 requires a gap strictly greater than 0.15. D1 skips months with fewer than 100 family records. D2 applies D0 and requires a positive lower interval bound, without the D1 size restriction. Seed variation is conditional on the same calendar.
 
-## Figure sources
+## Selected source files
 
-| Figure | File | How to read it |
+| Analysis | File | How to read it |
 |---|---|---|
-| 1 · Monthly BODMAS gaps | [Monthly estimates](data/v1.0.0/monthly.csv) | V8/8, January–September 2020. Each family and policy has ten seeds per month. |
-| 2 · Paired sensitivity | [Five-seed comparison](results/results_ablation_malware_trigger.csv) | Use the `wacatac` rows for seeds 0–4. Only the evaluation changes. The five-seed random-selection mean of 6.00 months and the ten-seed V8/8 mean of 6.60 use different seed sets. |
-| 3 · Reference comparisons | [Reference audit](results/bodmas_mechanism_reference_audit.csv) | Seven arms with ten seeds each. The common reference is clean random selection. The script checks coverage and finite values. |
-| 4 · Monthly clean-stream differences | [Paired confusion counts](review/figure_4.csv) | Uncertainty sampling, seed 0, February–December 2024. Subtract matched promotion from hold for recall and false-positive rate. |
-| 5 · Next-month outcomes | [Follow-up counts](data/v1.0.0/clean_hold_next_month.csv) | Select the six evaluation rows. The script verifies all three rate differences per row against equal denominators. |
+| Monthly BODMAS gaps | [Monthly estimates](data/v1.0.0/monthly.csv) | V8/8, January–September 2020. Each family and policy has ten seeds per month. |
+| Paired sensitivity | [Five-seed comparison](results/results_ablation_malware_trigger.csv) | Use the `wacatac` rows for seeds 0–4. Only the evaluation changes. The five-seed random-selection mean of 6.00 months and the ten-seed V8/8 mean of 6.60 use different seed sets. |
+| Reference comparisons | [Reference audit](results/bodmas_mechanism_reference_audit.csv) | Seven arms with ten seeds each. The common reference is clean random selection. The script checks coverage and finite values. |
+| Monthly clean-stream differences | [Paired confusion counts](review/figure_4.csv) | Uncertainty sampling, seed 0, February–December 2024. Subtract matched promotion from hold for recall and false-positive rate. |
+| Next-month outcomes | [Follow-up counts](data/v1.0.0/clean_hold_next_month.csv) | Select the six evaluation rows. The script verifies all three rate differences per row against equal denominators. |
 
-Figure 4 uses an additional aggregate extract from the clean seed-0 evaluation export, outside the Zenodo archive. Recall is TP / (TP + FN) and the false-positive rate is FP / (FP + TN). Multiply rate differences by 100 to obtain percentage points.
+The monthly clean-stream comparison uses an additional aggregate extract from the clean seed-0 evaluation export, outside the Zenodo archive. Recall is TP / (TP + FN) and the false-positive rate is FP / (FP + TN). Multiply rate differences by 100 to obtain percentage points.
 
 ## Versions and citation
 
 Cite **Sun, X., Ahmed, M. S., Zhang, S. and Wang, M. (2026). *Poisoning the Loop: Aggregate evaluation data* (v1.1.0). Zenodo. [10.5281/zenodo.25316735](https://doi.org/10.5281/zenodo.25316735)**. The earlier version is at [10.5281/zenodo.25125968](https://doi.org/10.5281/zenodo.25125968).
 
-The [frozen v1.0.0 dataset](data/v1.0.0/) contains 1,894 rows across eight CSV files. The [v1.1.0 revision data](data/v1.1.0/) add the T05/T07/T08 outputs and audit records. Its original README mentions a full Git commit in the paper. The current manuscript identifies the data by DOI and links to this repository. For an exact copy of the GitHub supplement, record the commit you used separately.
+The [frozen v1.0.0 dataset](data/v1.0.0/) contains 1,894 rows across eight CSV files. The [v1.1.0 revision data](data/v1.1.0/) add the T05/T07/T08 outputs and audit records. The [v1.1.0 release](https://github.com/shakilahmedemon/poisoning-the-loop-artifact/releases/tag/v1.1.0) preserves the original files at commit `197806f9f78dbf27d6ce04feb6949a2098f385c8`.
 
 The [earlier results](results/), [research code](code/) and [environment lockfile](requirements.lock.txt) cover multiple stages of the study. Older outputs include exploratory runs and different seed sets. Use the links above for the corresponding manuscript comparisons. The aggregate checks do not retrain models or independently validate every historical result.

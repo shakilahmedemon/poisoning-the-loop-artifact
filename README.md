@@ -1,15 +1,41 @@
-# Poisoning the Loop: Family-Specific Recall Loss in an Early-Deployment Windows Malware Detector
+# Family-level malware recall monitoring
+
+**Xiaobing Sun, MD Shakil Ahmed, Sipeng Zhang and Min Wang**  
+Yangzhou University, China
+
+## Version 2.0.0
+
+Version 2.0.0 adds a synthetic study of family-level recall monitoring under sparse and delayed labels. The assessment covers 54 scenarios, two monitors and 42 matched comparisons of support, label coverage and reporting delay. The archive includes the calibration and assessment outputs, simulation code, pointwise intervals, the figure script and an offline verifier.
+
+The BODMAS and EMBER2024 aggregates are separate historical evidence. The simulated alarm rates describe the specified scenarios. The release contains aggregate data and the supplementary analyses, with no raw records or binaries. Earlier versions remain available under their original identifiers.
+
+- [Download the data and verifier](https://github.com/shakilahmedemon/poisoning-the-loop-artifact/releases/download/v2.0.0/Family_Recall_Monitoring_v2.0.0.zip)
+- [Supplementary analyses](supplement/v2.0.0/Supplement_v2.0.0.pdf)
+- [Run instructions](data/v2.0.0/README.md) and [matched comparisons](data/v2.0.0/option_c/one_factor_contrasts.csv)
+- [Zenodo version history](https://doi.org/10.5281/zenodo.25125967)
+
+From the repository root, use Python 3.10 or later to run the offline checks.
+
+```sh
+python -I -B data/v2.0.0/verify.py
+```
+
+The verifier checks the saved results and the 42 contrasts. For the simulation replay, follow the pinned environment instructions in the data guide. The earlier release remains citable by its own DOI.
+
+## Historical study and earlier releases
+
+### Poisoning the Loop: Family-Specific Recall Loss in an Early-Deployment Windows Malware Detector
 
 **Xiaobing Sun, MD Shakil Ahmed, Sipeng Zhang and Min Wang**
 Yangzhou University, China
 
-[Archived dataset v1.1.0 · Zenodo](https://doi.org/10.5281/zenodo.25316735) · [Earlier v1.0.0 archive](https://doi.org/10.5281/zenodo.25125968) · [v1.0.0 data dictionary](data/v1.0.0/README.md) · [v1.1.0 revision data](data/v1.1.0/README.md) · [Current supplement](supplement/supplement.pdf) · [Verification script](verify_release.py)
+[Archived dataset v1.1.0 · Zenodo](https://doi.org/10.5281/zenodo.25316735) · [Earlier v1.0.0 archive](https://doi.org/10.5281/zenodo.25125968) · [v1.0.0 data dictionary](data/v1.0.0/README.md) · [v1.1.0 revision data](data/v1.1.0/README.md) · [v1.1.0 supplement](supplement/supplement.pdf) · [Verification script](verify_release.py)
 
-This repository accompanies the manuscript. The BODMAS analysis measures how long a family-specific recall gap persists on a shared nine-month calendar. The EMBER2024 analysis measures clean-stream trade-offs and adds the T07/T08 clean-stream reliability and monitoring audit. Neither establishes protection under exposure.
+The earlier study used the following evidence. The BODMAS analysis measures how long a family-specific recall gap persists on a shared nine-month calendar. The EMBER2024 analysis measures clean-stream trade-offs and adds the T07/T08 clean-stream reliability and monitoring audit. Neither establishes protection under exposure.
 
 ## Which files should I use?
 
-The [current supplement](supplement/supplement.pdf) corrects a table reference and removes an obsolete upload notice. The [archived supplement](supplement/revised_supplement.pdf) is retained for reproducibility. The upload mentioned there was completed on 17 December 2026. The measurements and dataset DOI are unchanged.
+The [v1.1.0 supplement](supplement/supplement.pdf) corrects a table reference and removes an obsolete upload notice. The [archived supplement](supplement/revised_supplement.pdf) is retained for reproducibility. The upload mentioned there was completed on 17 December 2026. The measurements and dataset DOI are unchanged.
 
 For the **64,000-record EMBER2024 sample**, see [monthly clean-stream metrics](data/v1.1.0/clean_metrics.csv) and [synthetic monitoring results](data/v1.1.0/clean_alarm_summary.csv). Mean recall was 0.963 across 11 months. These two evaluations address clean performance and alarm behavior separately from the historical BODMAS study.
 
@@ -88,7 +114,7 @@ A positive BODMAS gap means clean recall exceeds exposed recall. The initial dur
 
 The monthly clean-stream comparison uses an additional aggregate extract from the clean seed-0 evaluation export, outside the Zenodo archive. Recall is TP / (TP + FN) and the false-positive rate is FP / (FP + TN). Multiply rate differences by 100 to obtain percentage points.
 
-## Versions and citation
+## Historical versions and citation
 
 Cite **Sun, X., Ahmed, M. S., Zhang, S. and Wang, M. (2026). *Poisoning the Loop: Aggregate evaluation data* (v1.1.0). Zenodo. [10.5281/zenodo.25316735](https://doi.org/10.5281/zenodo.25316735)**. The earlier version is at [10.5281/zenodo.25125968](https://doi.org/10.5281/zenodo.25125968).
 

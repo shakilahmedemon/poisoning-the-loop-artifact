@@ -1,11 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the archived aggregate dataset using its Zenodo DOI."
+message: "Please cite the versioned aggregate dataset."
 type: dataset
-title: "Poisoning the Loop: Aggregate evaluation data"
-version: "1.1.0"
-date-released: 2026-12-17
-doi: 10.5281/zenodo.25316735
-url: https://zenodo.org/records/25316735
+title: "Family-level malware recall monitoring: aggregate results and replication code"
+version: "2.0.0"
+date-released: 2026-12-24
+url: https://github.com/shakilahmedemon/poisoning-the-loop-artifact/releases/tag/v2.0.0
 authors:
   - family-names: Sun
     given-names: Xiaobing

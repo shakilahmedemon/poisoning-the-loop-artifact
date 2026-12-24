@@ -1,0 +1,7 @@
+score,policy,truth,threshold,denominator,flags,unit
+pool_boot,random,attacked,0.027333169170155158,45,26,"frozen development maximum, months"
+pool_boot,random,clean,0.027333169170155158,45,0,"frozen development maximum, months"
+pool_boot,uncertainty,attacked,0.027333169170155158,45,4,"frozen development maximum, months"
+pool_boot,uncertainty,clean,0.027333169170155158,45,0,"frozen development maximum, months"
+pool_k12,both,attacked,leave-one-seed-out,20,20,run maximum over nine months
+pool_k12,both,clean,leave-one-seed-out,20,1,run maximum over nine months

@@ -12,7 +12,7 @@ The BODMAS and EMBER2024 aggregates are separate historical evidence. The simula
 - [Download the data and verifier](https://github.com/shakilahmedemon/poisoning-the-loop-artifact/releases/download/v2.0.0/Family_Recall_Monitoring_v2.0.0.zip)
 - [Supplementary analyses](supplement/v2.0.0/Supplement_v2.0.0.pdf)
 - [Run instructions](data/v2.0.0/README.md) and [matched comparisons](data/v2.0.0/option_c/one_factor_contrasts.csv)
-- [Zenodo version history](https://doi.org/10.5281/zenodo.25125967)
+- [Zenodo v2.0.0](https://doi.org/10.5281/zenodo.25594661) · [Zenodo version history](https://doi.org/10.5281/zenodo.25125967)
 
 From the repository root, use Python 3.10 or later to run the offline checks.
 

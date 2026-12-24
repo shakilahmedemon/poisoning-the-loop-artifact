@@ -3,6 +3,7 @@ message: "Please cite the versioned aggregate dataset."
 type: dataset
 title: "Family-level malware recall monitoring: aggregate results and replication code"
 version: "2.0.0"
+doi: "10.5281/zenodo.25594661"
 date-released: 2026-12-24
 url: https://github.com/shakilahmedemon/poisoning-the-loop-artifact/releases/tag/v2.0.0
 authors:
